@@ -4,7 +4,7 @@ $(document).ready(function () {
   const resetBtn = $("#resetBtn");
 
   let currentPage = 1;
-  const totalPages = 15;
+  const totalPages = 16;
   let isOpen = false;
 
   envelope.on('click', function () {
