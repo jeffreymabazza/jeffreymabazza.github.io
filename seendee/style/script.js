@@ -47,11 +47,22 @@ const audio = document.getElementById("sound");
 
 let hasPlayed = false;
 
+function playAudioOnce() {
+    if (!hasPlayed) {
+        audio.play().then(() => {
+            hasPlayed = true;
+        }).catch((e) => {
+            console.log("Error: ", e);
+        });
+    }
+}
+
 openBtn.addEventListener("click", function () {
     envelope.classList.remove("close");
     envelope.classList.add("open");
     openBtn.style.display = "none";
     resetBtn.style.display = "inline-block";
+    playAudioOnce();
 });
 
 resetBtn.addEventListener("click", function () {
@@ -59,4 +70,5 @@ resetBtn.addEventListener("click", function () {
     envelope.classList.add("close");
     openBtn.style.display = "inline-block";
     resetBtn.style.display = "none";
+    playAudioOnce();
 });
