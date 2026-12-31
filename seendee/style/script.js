@@ -18,7 +18,7 @@ $(document).ready(function () {
       resetBtn.show();
   });
 
-  resetBtn.on('click', function () {
+  /* resetBtn.on('click', function () {
       envelope.removeClass("open").addClass("close");
       isOpen = false;
       setTimeout(function () {
@@ -27,7 +27,7 @@ $(document).ready(function () {
           resetBtn.hide();
           openBtn.show();
       }, 600);
-  });
+  }); */
 
   function nextLyric() {
       currentPage = currentPage < totalPages ? currentPage + 1 : 1;
