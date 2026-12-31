@@ -18,7 +18,7 @@ $(document).ready(function () {
       resetBtn.show();
   });
 
-  /* resetBtn.on('click', function () {
+  resetBtn.on('click', function () {
       envelope.removeClass("open").addClass("close");
       isOpen = false;
       setTimeout(function () {
@@ -27,7 +27,7 @@ $(document).ready(function () {
           resetBtn.hide();
           openBtn.show();
       }, 600);
-  }); */
+  });
 
   function nextLyric() {
       currentPage = currentPage < totalPages ? currentPage + 1 : 1;
@@ -47,16 +47,6 @@ const audio = document.getElementById("sound");
 
 let hasPlayed = false;
 
-function playAudioOnce() {
-    if (!hasPlayed) {
-        audio.play().then(() => {
-            hasPlayed = true;
-        }).catch((e) => {
-            console.log("Không thể phát nhạc:", e);
-        });
-    }
-}
-
 openBtn.addEventListener("click", function () {
     envelope.classList.remove("close");
     envelope.classList.add("open");
@@ -69,5 +59,4 @@ resetBtn.addEventListener("click", function () {
     envelope.classList.add("close");
     openBtn.style.display = "inline-block";
     resetBtn.style.display = "none";
-    playAudioOnce();
 });
